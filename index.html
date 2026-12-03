@@ -264,6 +264,17 @@
   details[open] summary::after { transform: rotate(45deg); }
   details p { padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
 
+  .soon { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 14px; font-weight: 700; font-size: 16px; color: #fff;
+    background: linear-gradient(135deg, rgba(124,124,255,.25), rgba(168,121,255,.25)); border: 1px solid rgba(154,154,255,.45); box-shadow: 0 10px 40px -14px rgba(140,120,255,.8); position: relative; overflow: hidden; }
+  .soon::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.22) 50%, transparent 70%); transform: translateX(-120%); animation: shine 3.4s ease-in-out 2.4s infinite; }
+  .soon .live { width: 9px; height: 9px; border-radius: 50%; background: #b4b4ff; box-shadow: 0 0 0 0 rgba(180,180,255,.7); animation: beacon 1.8s ease-out infinite; }
+  @keyframes beacon { 70% { box-shadow: 0 0 0 12px rgba(180,180,255,0); } 100% { box-shadow: 0 0 0 0 rgba(180,180,255,0); } }
+  .launch { margin: 50px auto 0; max-width: 760px; padding: 40px 30px; text-align: center; border-radius: 22px; border: 1px solid rgba(154,154,255,.25);
+    background: radial-gradient(120% 120% at 50% 0%, rgba(124,124,255,.14), rgba(255,255,255,.02)); }
+  .launch .platforms { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+  .launch .platforms span { padding: 9px 16px; border-radius: 12px; border: 1px solid var(--line); color: var(--muted); font-size: 14px; background: rgba(255,255,255,.03); }
+  .launch .how { margin-top: 26px; color: var(--muted); font-size: 15px; }
+  .launch .how b { color: var(--fg); }
   footer { padding: 70px 24px 50px; text-align: center; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); }
   footer .sig { font-size: 16px; letter-spacing: .42em; text-transform: uppercase; color: var(--muted); }
   footer .sig b { background: linear-gradient(90deg, var(--pink), #b4b4ff, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .46em; }
@@ -285,7 +296,7 @@
 
 <nav id="nav">
   <a class="brand" href="#top"><img src="icon.png" alt="" />IB MASTER</a>
-  <div class="links"><a href="#features">Features</a><a href="#safe">Safety</a><a href="#faq">FAQ</a><a href="#whatsnew">What's new</a><a class="pill" href="#download">Download</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#safe">Safety</a><a href="#faq">FAQ</a><a class="pill" href="#soon">Releasing soon</a></div>
 </nav>
 
 <main id="top">
@@ -294,10 +305,10 @@
     <p class="tag">Your whole IB Diploma, <b>in one place.</b></p>
     <p class="by">made by <b>VANSH</b></p>
     <div class="cta">
-      <a class="btn primary" id="main-dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Download IB MASTER</span></a>
+      <a class="soon" href="#soon"><span class="live"></span>Releasing soon</a>
       <a class="btn" href="#features">Take the tour</a>
     </div>
-    <p class="meta" id="meta">Free · Mac (Apple silicon &amp; Intel) and Windows · updates itself</p>
+    <p class="meta" id="meta">Coming soon for Mac (Apple silicon &amp; Intel) and Windows · free</p>
   </header>
 
   <!-- animated app window -->
@@ -510,31 +521,14 @@
     </div>
   </section>
 
-  <section id="download">
-    <p class="kicker reveal">Download</p>
-    <h2 class="reveal">Install in under a minute</h2>
-    <p class="lead reveal">Free. Only the installer is downloaded. Sign up inside the app and your work syncs to your own private account.</p>
-    <div class="steps">
-      <div class="os reveal">
-        <h3>🍎 Mac</h3>
-        <ol>
-          <li>Download <b>IB-MASTER-mac.dmg</b> and open it.</li>
-          <li>Drag <b>IB MASTER</b> into <b>Applications</b>.</li>
-          <li>First launch: <b>right-click the app → Open</b> (or System Settings → Privacy &amp; Security → <b>Open Anyway</b>).</li>
-        </ol>
-        <a class="btn primary dl" data-os="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Mac</a>
-        <p class="note2">macOS 13 or later · Apple silicon and Intel · ~125 MB</p>
-      </div>
-      <div class="os reveal">
-        <h3>🪟 Windows</h3>
-        <ol>
-          <li>Download <b>IB-MASTER-Setup.exe</b> and run it.</li>
-          <li>If you see “Windows protected your PC”, click <b>More info → Run anyway</b>.</li>
-          <li>Choose where to install, then open IB MASTER from the Start menu.</li>
-        </ol>
-        <a class="btn primary dl" data-os="win" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Windows</a>
-        <p class="note2">Windows 10 or 11 · 64-bit · ~120 MB</p>
-      </div>
+  <section id="soon">
+    <p class="kicker reveal">Releasing soon</p>
+    <h2 class="reveal">Almost ready</h2>
+    <p class="lead reveal">IB MASTER is in its final round of testing. It's launching soon — free, for Mac and Windows.</p>
+    <div class="launch reveal">
+      <a class="soon"><span class="live"></span>Releasing soon</a>
+      <div class="platforms"><span>🍎 macOS 13+ · Apple silicon &amp; Intel</span><span>🪟 Windows 10 / 11 · 64-bit</span></div>
+      <p class="how">Want to know the moment it's out? On GitHub, open <a href="https://github.com/Vanshworkff/ib-master" style="color:#c9c9ff;text-decoration:underline">this project</a> and choose <b>Watch → Custom → Releases</b>.</p>
     </div>
   </section>
 
@@ -544,7 +538,7 @@
     <div class="updates">
       <div class="reveal">
         <p class="lead" style="text-align:left;margin:0">Install once. When a new version is published, IB MASTER downloads it quietly in the background and switches to it the next time you open the app — no reinstalling.</p>
-        <p class="lead" style="text-align:left;margin-top:14px">Want it right now? Use <b style="color:var(--fg)">Help → Check for Updates…</b></p>
+        <p class="lead" style="text-align:left;margin-top:14px">Want it right now? Use <b style="color:var(--fg)">Help → Check for Updates…</b> in the app</p>
       </div>
       <div class="pipe reveal">
         <div class="line"></div>
@@ -556,16 +550,13 @@
     </div>
   </section>
 
-  <section id="whatsnew">
-    <p class="kicker reveal">What's new</p>
-    <h2 class="reveal">Recent updates</h2>
-    <div class="log" id="log"><div class="rel reveal"><p>Loading release notes…</p></div></div>
-  </section>
+
 
   <section id="faq">
     <p class="kicker reveal">FAQ</p>
     <h2 class="reveal">Questions</h2>
     <div class="faq">
+      <details class="reveal"><summary>When is it released?</summary><p>Very soon — it's in its final round of testing. Watch the project on GitHub (Watch → Custom → Releases) to be notified the moment it launches.</p></details>
       <details class="reveal"><summary>Is IB MASTER free?</summary><p>Yes — the app is free to download and use. The AI features run on an AI account: depending on how the app is set up for you, that's either the built-in AI (with a fair daily limit) or your own ChatGPT, Claude or OpenAI account, connected in Settings → AI account.</p></details>
       <details class="reveal"><summary>Is this an official IB product?</summary><p>No. IB MASTER is an independent study tool made by a student. It isn't affiliated with or endorsed by the International Baccalaureate Organization, and AI marking is an estimate — not an official IB mark.</p></details>
       <details class="reveal"><summary>Where do the past papers come from?</summary><p>You upload your own copies (from your school or the IB store). IB past papers are copyrighted, so none are bundled. The app checks each paper's official reference code and only marks with the matching official mark scheme.</p></details>
@@ -579,32 +570,16 @@
 
 <footer>
   <p class="sig">made by <b>VANSH</b></p>
-  <p id="ver">Latest version: checking…</p>
+  <p>Releasing soon for Mac and Windows.</p>
   <p>IB MASTER is an independent study tool and is not affiliated with, endorsed by or connected to the International Baccalaureate Organization. “IB” and “International Baccalaureate” are trademarks of the International Baccalaureate Organization. AI marking is an estimate, not an official IB result.</p>
 </footer>
 
 <script>
 (() => {
   const REPO = "Vanshworkff/ib-master";
-  const DL = { mac: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-mac.dmg`, win: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-Setup.exe` };
-  const isWin = /Windows/i.test(navigator.userAgent), isMac = /Mac/i.test(navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent);
-  document.querySelectorAll(".dl").forEach((a) => { a.href = DL[a.dataset.os]; });
-  const main = document.getElementById("main-dl");
-  if (isMac || isWin) { main.href = isMac ? DL.mac : DL.win; main.querySelector("span").textContent = `Download for ${isMac ? "Mac" : "Windows"}`; }
   const nav = document.getElementById("nav");
   addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
   document.getElementById("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
-
-  // release info + changelog
-  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`).then((r) => r.ok ? r.json() : []).then((rels) => {
-    const log = document.getElementById("log");
-    if (!rels.length) { log.innerHTML = `<div class="rel in"><p>The first release is on its way.</p></div>`; return; }
-    const v = rels[0].tag_name.replace(/^v/, "");
-    document.getElementById("ver").textContent = `Latest version: ${v} · released ${new Date(rels[0].published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}`;
-    document.getElementById("meta").textContent = `Free · version ${v} · Mac (Apple silicon & Intel) and Windows · updates itself`;
-    log.innerHTML = rels.map((r) => `<div class="rel reveal in"><div class="h"><b>${esc(r.name || r.tag_name)}</b><span>${new Date(r.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span></div><p>${esc(r.body || "")}</p></div>`).join("");
-  }).catch(() => { document.getElementById("ver").textContent = ""; });
 
   // title letters
   const t = document.getElementById("title");
