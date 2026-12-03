@@ -4,129 +4,516 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>IB MASTER — your whole IB Diploma in one place</title>
-<meta name="description" content="IB MASTER: notes, an AI tutor, flashcards, exam practice with genuine past papers, grade tracking and IA/EE support for IB Diploma students. Free download for Mac and Windows." />
-<meta property="og:title" content="IB MASTER" />
-<meta property="og:description" content="Your whole IB Diploma, in one place. Made by VANSH." />
+<meta name="description" content="IB MASTER: an AI tutor, linked notes, chat with your textbooks, genuine past-paper practice, photo marking, oral practice, grade tracking and IA/EE support for IB Diploma students. Free for Mac and Windows." />
+<meta property="og:title" content="IB MASTER — made by VANSH" />
+<meta property="og:description" content="Your whole IB Diploma, in one place. Free download for Mac and Windows." />
+<meta property="og:image" content="icon.png" />
 <meta name="theme-color" content="#07070b" />
 <link rel="icon" href="icon.png" />
 <style>
-  :root { --bg: #07070b; --fg: #f0f0f5; --muted: #9a9aab; --faint: #6c6c7a; --line: rgba(255,255,255,.08); --accent: #9a9aff; --ease: cubic-bezier(.16,1,.3,1); }
+  :root { --bg: #07070b; --panel: #101017; --panel2: #15151e; --fg: #f0f0f5; --muted: #a0a0b2; --faint: #6c6c7a; --line: rgba(255,255,255,.08);
+    --accent: #9a9aff; --pink: #e46fa8; --blue: #5fa8d3; --green: #6cc070; --amber: #f2a541; --red: #e07a5f; --violet: #9b7fe6; --ease: cubic-bezier(.16,1,.3,1); }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
   body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
   a { color: inherit; text-decoration: none; }
   canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-  .aurora { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(30px); opacity: .9;
-    background: radial-gradient(35% 30% at 50% 30%, rgba(120,120,255,.20), transparent 70%), radial-gradient(28% 24% at 20% 70%, rgba(228,111,168,.10), transparent 70%), radial-gradient(28% 24% at 80% 60%, rgba(95,168,211,.12), transparent 70%);
+  .aurora { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(30px);
+    background: radial-gradient(35% 30% at 50% 25%, rgba(120,120,255,.20), transparent 70%), radial-gradient(28% 24% at 15% 70%, rgba(228,111,168,.10), transparent 70%), radial-gradient(28% 24% at 85% 60%, rgba(95,168,211,.12), transparent 70%);
     animation: drift 18s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: rotate(4deg) scale(1.08); } }
-  main { position: relative; z-index: 1; }
-  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px;
-    backdrop-filter: blur(14px); background: rgba(7,7,11,.55); border-bottom: 1px solid var(--line); }
-  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
-  nav .brand img { width: 26px; height: 26px; border-radius: 7px; }
-  nav .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
-  nav .links a:hover { color: var(--fg); }
+  main, footer { position: relative; z-index: 1; }
 
-  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 20px 9vh; }
-  h1 { font-size: clamp(48px, 9vw, 104px); font-weight: 900; letter-spacing: .03em; line-height: 1; display: flex; justify-content: center; flex-wrap: wrap; }
+  /* nav */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 12px 28px; transition: background .3s, border-color .3s;
+    border-bottom: 1px solid transparent; }
+  nav.solid { backdrop-filter: blur(16px); background: rgba(7,7,11,.7); border-color: var(--line); }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+  nav .brand img { width: 28px; height: 28px; border-radius: 8px; }
+  nav .links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav .links a:hover { color: var(--fg); }
+  nav .pill { padding: 7px 14px; border-radius: 999px; background: linear-gradient(135deg, #7c7cff, #a879ff); color: #fff; font-weight: 650; }
+
+  /* hero */
+  .hero { min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 20px 7vh; }
+  h1 { font-size: clamp(50px, 9.5vw, 112px); font-weight: 900; letter-spacing: .03em; line-height: 1; display: flex; justify-content: center; flex-wrap: wrap; }
   h1 span { display: inline-block; opacity: 0; transform: translateY(30px) rotateX(70deg); filter: blur(12px); animation: letter 1s var(--ease) forwards; }
   h1 .ib { background: linear-gradient(180deg, #fff 10%, #b4b4ff 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
   h1 .sp { width: .28em; }
   @keyframes letter { to { opacity: 1; transform: none; filter: blur(0); } }
-  .tag { margin-top: 18px; font-size: clamp(17px, 2.2vw, 22px); color: var(--muted); opacity: 0; animation: rise .9s var(--ease) 1.2s forwards; }
-  .by { margin-top: 12px; font-size: 12px; letter-spacing: .4em; text-transform: uppercase; color: var(--faint); opacity: 0; animation: rise .9s var(--ease) 1.5s forwards; }
-  .by b { color: #d6d6ff; letter-spacing: .45em; }
+  .tag { margin-top: 18px; font-size: clamp(17px, 2.2vw, 23px); color: var(--muted); opacity: 0; animation: rise .9s var(--ease) 1.2s forwards; }
+  .tag b { color: var(--fg); }
+  .by { margin-top: 12px; font-size: 12px; letter-spacing: .42em; text-transform: uppercase; color: var(--faint); opacity: 0; animation: rise .9s var(--ease) 1.5s forwards; }
+  .by b { background: linear-gradient(90deg, var(--pink), #b4b4ff, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .46em; }
   @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-  .cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: rise .9s var(--ease) 1.75s forwards; }
+  .cta { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: rise .9s var(--ease) 1.75s forwards; }
   .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 650; font-size: 16px; border: 1px solid var(--line);
-    background: rgba(255,255,255,.04); transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .25s; overflow: hidden; }
+    background: rgba(255,255,255,.04); transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; overflow: hidden; }
   .btn:hover { transform: translateY(-2px); border-color: rgba(154,154,255,.5); box-shadow: 0 10px 40px -10px rgba(120,120,255,.5); }
   .btn.primary { background: linear-gradient(135deg, #7c7cff, #a879ff); border-color: transparent; color: #fff; box-shadow: 0 10px 40px -12px rgba(140,120,255,.8); }
-  .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: shine 3.2s ease-in-out 2.4s infinite; }
+  .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: shine 3.4s ease-in-out 2.4s infinite; }
   @keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
   .btn svg { width: 20px; height: 20px; }
   .meta { margin-top: 14px; font-size: 13px; color: var(--faint); opacity: 0; animation: rise .9s var(--ease) 2s forwards; }
-  .scroll { margin-top: 36px; width: 22px; height: 36px; border: 2px solid rgba(255,255,255,.25); border-radius: 12px; position: relative; opacity: 0; animation: rise .9s var(--ease) 2.3s forwards; }
-  .scroll::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #c4c4ff; animation: wheel 1.8s ease-in-out infinite; }
-  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 
-  section { padding: 110px 24px; max-width: 1160px; margin: 0 auto; }
+  /* app window mockup */
+  .window { margin: 70px auto 0; width: min(1040px, 92vw); border-radius: 16px; border: 1px solid rgba(255,255,255,.1); background: var(--panel);
+    box-shadow: 0 40px 120px -30px rgba(100,100,255,.45), 0 0 0 1px rgba(255,255,255,.03) inset; overflow: hidden; opacity: 0; transform: perspective(1400px) rotateX(18deg) translateY(60px) scale(.96);
+    transition: transform 1.4s var(--ease), opacity 1.2s ease; }
+  .window.in { opacity: 1; transform: perspective(1400px) rotateX(0) translateY(0) scale(1); }
+  .titlebar { display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--faint); }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; background: #ff5f57; } .titlebar i:nth-child(2) { background: #febc2e; } .titlebar i:nth-child(3) { background: #28c840; }
+  .titlebar span { margin-left: 10px; font-weight: 600; }
+  .app { display: grid; grid-template-columns: 190px 1fr; min-height: 420px; }
+  .side { border-right: 1px solid var(--line); padding: 14px 10px; font-size: 12.5px; color: var(--muted); }
+  .side div { padding: 7px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px; }
+  .side div.on { background: rgba(255,255,255,.06); color: var(--fg); font-weight: 600; }
+  .side .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .side hr { border: 0; border-top: 1px solid var(--line); margin: 10px 6px; }
+  .dash { padding: 20px; display: grid; gap: 14px; }
+  .dash h4 { font-size: 20px; } .dash small { color: var(--faint); font-size: 12px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .stat { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--panel2); }
+  .stat p { font-size: 11px; color: var(--faint); } .stat b { font-size: 24px; display: block; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stat em { font-style: normal; color: var(--faint); font-size: 12px; }
+  .ring { width: 44px; height: 44px; float: right; margin-top: -4px; }
+  .ring circle { fill: none; stroke-width: 5; } .ring .bg { stroke: rgba(255,255,255,.07); } .ring .fgc { stroke: var(--accent); stroke-linecap: round; stroke-dasharray: 113; stroke-dashoffset: 113; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 1.6s var(--ease) .6s; }
+  .window.in .ring .fgc { stroke-dashoffset: 34; }
+  .focus { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fi { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 12.5px; background: var(--panel2); opacity: 0; transform: translateX(-12px); transition: all .7s var(--ease); }
+  .window.in .fi { opacity: 1; transform: none; }
+  .fi i { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+  .fi small { display: block; color: var(--faint); font-size: 11px; }
+  .subjects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sub { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: var(--panel2); font-size: 12px; }
+  .sub .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .sub b { font-size: 18px; } .sub b em { font-size: 11px; color: var(--faint); font-style: normal; }
+  .bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.07); margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; border-radius: 3px; transition: width 1.6s var(--ease) .8s; }
+  .window.in .bar i { width: var(--w); }
+
+  /* sections */
+  section { padding: 120px 24px; max-width: 1160px; margin: 0 auto; }
   .kicker { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); text-align: center; }
-  h2 { margin-top: 10px; font-size: clamp(30px, 4.5vw, 50px); font-weight: 850; text-align: center; letter-spacing: -.01em; }
-  .sub { margin: 14px auto 0; max-width: 640px; text-align: center; color: var(--muted); font-size: 17px; }
+  h2 { margin-top: 10px; font-size: clamp(30px, 4.6vw, 52px); font-weight: 850; text-align: center; letter-spacing: -.01em; line-height: 1.1; }
+  .lead { margin: 16px auto 0; max-width: 660px; text-align: center; color: var(--muted); font-size: 17.5px; }
   .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
 
-  .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-  .card { position: relative; padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
-    transition: transform .35s var(--ease), border-color .35s; overflow: hidden; }
-  .card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(154,154,255,.55), transparent 40%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
-  .card:hover { transform: translateY(-4px); }
-  .card:hover::before { opacity: 1; }
-  .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
-  .card h3 { font-size: 18px; font-weight: 700; }
-  .card p { margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+  .counters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 50px; }
+  .counter { text-align: center; padding: 26px 10px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); }
+  .counter b { font-size: 44px; font-weight: 900; background: linear-gradient(180deg, #fff, #b4b4ff); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+  .counter p { color: var(--muted); font-size: 14px; margin-top: 4px; }
 
+  /* feature rows */
+  .feature { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; margin-top: 110px; }
+  .feature:nth-of-type(even) .copy { order: 2; }
+  .copy .label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; }
+  .copy h3 { margin-top: 14px; font-size: clamp(26px, 3.2vw, 36px); line-height: 1.15; font-weight: 820; }
+  .copy p { margin-top: 12px; color: var(--muted); font-size: 16.5px; }
+  .copy ul { margin-top: 16px; list-style: none; display: grid; gap: 9px; }
+  .copy li { display: flex; gap: 10px; color: #cfcfdc; font-size: 15px; }
+  .copy li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .demo { position: relative; border-radius: 18px; border: 1px solid rgba(255,255,255,.1); background: var(--panel); padding: 18px; min-height: 300px; overflow: hidden;
+    box-shadow: 0 30px 90px -40px rgba(120,120,255,.5); }
+  .demo .top { display: flex; align-items: center; gap: 6px; font-size: 11.5px; color: var(--faint); margin-bottom: 14px; }
+  .demo .top i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.15); }
+  .demo .top span { margin-left: 6px; }
+
+  /* demo: tutor */
+  .msg { max-width: 82%; padding: 9px 12px; border-radius: 12px; font-size: 13px; margin-top: 9px; opacity: 0; transform: translateY(8px); }
+  .msg.me { margin-left: auto; background: rgba(154,154,255,.18); border-bottom-right-radius: 4px; }
+  .msg.ai { background: var(--panel2); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .run .msg { animation: msg .5s var(--ease) forwards; }
+  @keyframes msg { to { opacity: 1; transform: none; } }
+  .board { margin-top: 12px; border-radius: 10px; background: #fbfbfd; height: 150px; position: relative; overflow: hidden; }
+  .board svg { width: 100%; height: 100%; }
+  .board path, .board line { fill: none; stroke-linecap: round; stroke-dasharray: 400; stroke-dashoffset: 400; }
+  .run .board path, .run .board line { animation: draw 1.4s ease forwards; }
+  .board text { font: 600 11px -apple-system, sans-serif; opacity: 0; }
+  .run .board text { animation: fadein .4s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+
+  /* demo: textbook */
+  .pages { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .page { background: #f6f6f9; border-radius: 8px; padding: 14px; height: 210px; position: relative; overflow: hidden; }
+  .page .h { height: 10px; width: 60%; background: #2a2a3a; border-radius: 3px; margin-bottom: 12px; }
+  .page .l { height: 6px; background: #c9c9d4; border-radius: 3px; margin: 7px 0; }
+  .page .hl { position: relative; }
+  .page .hl::after { content: ""; position: absolute; inset: -3px -4px; background: rgba(242,165,65,.45); border-radius: 3px; transform: scaleX(0); transform-origin: left; }
+  .run .page .hl::after { animation: hl .8s ease forwards; }
+  @keyframes hl { to { transform: scaleX(1); } }
+  .page .pn { position: absolute; bottom: 8px; right: 10px; font-size: 10px; color: #888; }
+  .cite { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 5px; background: rgba(154,154,255,.25); color: #c9c9ff; font-size: 11px; font-weight: 700; }
+  .run .cite { animation: pulse 1.6s ease 2.2s 2; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(154,154,255,.25); } }
+
+  /* demo: past paper */
+  .paper { background: #fbfbfd; color: #1b1b28; border-radius: 10px; padding: 16px; font-size: 13px; }
+  .paper .code { font-size: 10px; color: #777; letter-spacing: .06em; }
+  .paper .q { margin-top: 8px; font-weight: 600; }
+  .paper .q em { float: right; font-style: normal; color: #666; font-weight: 500; }
+  .ms { margin-top: 12px; display: grid; gap: 6px; }
+  .ms div { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #333; opacity: 0; transform: translateX(-10px); }
+  .run .ms div { animation: msg .45s var(--ease) forwards; }
+  .ms b { font-size: 11px; padding: 1px 6px; border-radius: 4px; color: #fff; }
+  .score { margin-top: 14px; display: flex; align-items: center; justify-content: space-between; }
+  .score b { font-size: 30px; font-weight: 900; color: #1b1b28; font-variant-numeric: tabular-nums; }
+  .chip { font-size: 11px; padding: 3px 9px; border-radius: 999px; background: #e7f6ea; color: #2e8a43; font-weight: 700; }
+
+  /* demo: photo marking */
+  .phone { width: 210px; margin: 0 auto; border-radius: 28px; border: 6px solid #22222c; background: #f4f1e8; height: 300px; position: relative; overflow: hidden; }
+  .phone .hw { position: absolute; left: 18px; right: 18px; font-family: "Bradley Hand", "Segoe Print", cursive; color: #2a3a8a; font-size: 14px; }
+  .phone .scan { position: absolute; left: 0; right: 0; height: 40px; top: -40px; background: linear-gradient(180deg, transparent, rgba(154,154,255,.55), transparent); }
+  .run .phone .scan { animation: scan 1.8s ease-in-out 2; }
+  @keyframes scan { to { top: 300px; } }
+  .phone .tick { position: absolute; right: 16px; font-weight: 900; color: #2e8a43; font-size: 18px; opacity: 0; transform: scale(2); }
+  .run .phone .tick { animation: pop .4s var(--ease) forwards; }
+  @keyframes pop { to { opacity: 1; transform: scale(1); } }
+  .phone .mark { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px; background: #fff; border-top: 1px solid #ddd; color: #222; font-size: 12px; transform: translateY(100%); }
+  .run .phone .mark { animation: up .6s var(--ease) 3.6s forwards; }
+  @keyframes up { to { transform: none; } }
+
+  /* demo: flashcards */
+  .cards3d { perspective: 1000px; height: 220px; display: grid; place-items: center; }
+  .flash { width: 300px; height: 180px; position: relative; transform-style: preserve-3d; animation: flip 5s ease-in-out infinite; }
+  .flash > div { position: absolute; inset: 0; border-radius: 16px; display: grid; place-items: center; padding: 20px; text-align: center; backface-visibility: hidden; font-size: 15px; font-weight: 600; }
+  .flash .front { background: linear-gradient(135deg, #2a2a52, #1a1a2e); border: 1px solid rgba(154,154,255,.35); }
+  .flash .back { background: linear-gradient(135deg, #20402a, #142619); border: 1px solid rgba(108,192,112,.4); transform: rotateY(180deg); font-weight: 500; font-size: 14px; }
+  @keyframes flip { 0%, 35% { transform: rotateY(0); } 50%, 85% { transform: rotateY(180deg); } 100% { transform: rotateY(360deg); } }
+  .rate { display: flex; gap: 8px; justify-content: center; margin-top: 12px; }
+  .rate span { font-size: 11.5px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+  .rate span.good { animation: choose 5s ease infinite; }
+  @keyframes choose { 0%, 70% { background: transparent; } 78%, 100% { background: rgba(108,192,112,.25); color: #bdf0c0; border-color: rgba(108,192,112,.5); } }
+
+  /* demo: grades */
+  .chart { height: 190px; position: relative; }
+  .chart svg { width: 100%; height: 100%; overflow: visible; }
+  .chart .gl { stroke: rgba(255,255,255,.06); }
+  .chart .ln { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 700; stroke-dashoffset: 700; }
+  .run .chart .ln { animation: draw2 2.2s var(--ease) forwards; }
+  @keyframes draw2 { to { stroke-dashoffset: 0; } }
+  .total { display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+  .total b { font-size: 40px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .total small { color: var(--faint); }
+
+  /* demo: oral */
+  .wave { display: flex; align-items: center; justify-content: center; gap: 4px; height: 90px; }
+  .wave i { width: 6px; border-radius: 3px; background: linear-gradient(180deg, var(--pink), var(--accent)); height: 12px; }
+  .run .wave i { animation: wave 1s ease-in-out infinite; }
+  @keyframes wave { 50% { height: var(--h); } }
+  .crit { display: grid; gap: 8px; margin-top: 12px; }
+  .crit div { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 10px; font-size: 12.5px; color: var(--muted); }
+  .crit .bar i { transition-delay: 1s; }
+  .run .crit .bar i { width: var(--w); }
+
+  /* demo: notes */
+  .note { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; font-size: 13.5px; color: #d6d6e2; position: relative; }
+  .note h5 { font-size: 16px; color: var(--fg); margin-bottom: 8px; }
+  .note mark { background: none; color: inherit; position: relative; }
+  .note mark::after { content: ""; position: absolute; inset: -2px -2px; background: rgba(154,154,255,.35); border-radius: 3px; transform: scaleX(0); transform-origin: left; z-index: -1; }
+  .run .note mark::after { animation: hl .8s ease .5s forwards; }
+  .bubble { position: absolute; left: 30px; top: 48px; display: flex; gap: 4px; padding: 5px; border-radius: 9px; background: #1d1d28; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0,0,0,.5); font-size: 11px; opacity: 0; transform: translateY(6px); }
+  .run .bubble { animation: msg .4s var(--ease) 1.4s forwards; }
+  .bubble span { padding: 3px 7px; border-radius: 5px; color: var(--muted); } .bubble span.ask { background: rgba(154,154,255,.2); color: #c9c9ff; font-weight: 700; }
+  .panel { margin-top: 12px; border-left: 2px solid var(--accent); padding: 8px 12px; font-size: 12.5px; color: var(--muted); opacity: 0; }
+  .run .panel { animation: msg .5s var(--ease) 2.4s forwards; }
+
+  /* grid of everything */
+  .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { position: relative; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012)); transition: transform .35s var(--ease); overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(154,154,255,.55), transparent 40%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
+  .card:hover { transform: translateY(-4px); } .card:hover::before { opacity: 1; }
+  .card .ico { width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; font-size: 20px; margin-bottom: 12px; }
+  .card h4 { font-size: 16.5px; } .card p { margin-top: 6px; color: var(--muted); font-size: 14px; }
+
+  /* safety */
+  .safe { margin-top: 50px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .safe div { padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: rgba(255,255,255,.02); }
+  .safe b { display: block; font-size: 16px; margin: 10px 0 6px; } .safe p { color: var(--muted); font-size: 14px; }
+  .safe .shield { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; background: rgba(108,192,112,.15); font-size: 18px; }
+
+  /* downloads */
   .steps { margin-top: 54px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
   .os { padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
-  .os h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
-  .os ol { margin: 16px 0 0 20px; color: var(--muted); font-size: 15px; }
-  .os li { margin: 8px 0; padding-left: 4px; }
-  .os li b { color: var(--fg); }
-  .os .btn { margin-top: 20px; }
-  .note { margin-top: 18px; font-size: 13px; color: var(--faint); }
+  .os h3 { display: flex; align-items: center; gap: 10px; font-size: 21px; }
+  .os ol { margin: 16px 0 0 20px; color: var(--muted); font-size: 15px; } .os li { margin: 8px 0; padding-left: 4px; } .os li b { color: var(--fg); }
+  .os .btn { margin-top: 20px; } .os .note2 { margin-top: 14px; font-size: 13px; color: var(--faint); }
 
+  /* updates pipeline */
   .updates { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 50px; }
   .pipe { position: relative; padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
-  .pipe .row { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
-  .pipe .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(154,154,255,.15); color: #c9c9ff; font-weight: 800; font-size: 14px; flex: none; }
+  .pipe .row { display: flex; align-items: center; gap: 14px; padding: 12px 0; position: relative; }
+  .pipe .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(154,154,255,.15); color: #c9c9ff; font-weight: 800; font-size: 14px; flex: none; z-index: 1; }
   .pipe .line { position: absolute; left: 42px; top: 50px; bottom: 50px; width: 2px; background: linear-gradient(#9a9aff, #e46fa8); transform-origin: top; transform: scaleY(0); transition: transform 1.6s var(--ease); }
   .pipe.in .line { transform: scaleY(1); }
   .pipe .row span { color: var(--muted); font-size: 15px; } .pipe .row b { color: var(--fg); }
 
-  footer { padding: 60px 24px 50px; text-align: center; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
-  footer .sig { font-size: 15px; letter-spacing: .4em; text-transform: uppercase; color: var(--muted); }
-  footer .sig b { background: linear-gradient(90deg, #e46fa8, #b4b4ff, #5fa8d3); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .45em; }
-  footer p { margin-top: 10px; max-width: 720px; margin-left: auto; margin-right: auto; }
-  @media (max-width: 760px) { .updates { grid-template-columns: 1fr; } nav .links { display: none; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } h1 span, .tag, .by, .cta, .meta, .reveal { opacity: 1 !important; transform: none !important; filter: none !important; } }
+  /* changelog + faq */
+  .log { margin: 40px auto 0; max-width: 760px; display: grid; gap: 12px; }
+  .rel { padding: 18px 20px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  .rel .h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .rel .h b { font-size: 17px; } .rel .h span { color: var(--faint); font-size: 13px; }
+  .rel p { margin-top: 6px; color: var(--muted); font-size: 14.5px; white-space: pre-line; }
+  .faq { margin: 40px auto 0; max-width: 760px; display: grid; gap: 10px; }
+  details { border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.02); overflow: hidden; }
+  summary { cursor: pointer; padding: 17px 20px; font-weight: 650; font-size: 16px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 22px; color: var(--accent); transition: transform .3s var(--ease); }
+  details[open] summary::after { transform: rotate(45deg); }
+  details p { padding: 0 20px 18px; color: var(--muted); font-size: 15px; }
+
+  footer { padding: 70px 24px 50px; text-align: center; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); }
+  footer .sig { font-size: 16px; letter-spacing: .42em; text-transform: uppercase; color: var(--muted); }
+  footer .sig b { background: linear-gradient(90deg, var(--pink), #b4b4ff, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .46em; }
+  footer p { margin: 10px auto 0; max-width: 760px; }
+
+  @media (max-width: 880px) {
+    .feature { grid-template-columns: 1fr; gap: 28px; margin-top: 80px; } .feature:nth-of-type(even) .copy { order: 0; }
+    .updates { grid-template-columns: 1fr; } .counters { grid-template-columns: repeat(2, 1fr); }
+    .app { grid-template-columns: 1fr; } .side { display: none; } .stats { grid-template-columns: repeat(2, 1fr); } .subjects { grid-template-columns: 1fr 1fr; } .focus { grid-template-columns: 1fr; }
+    nav .links a:not(.pill) { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; }
+    h1 span, .tag, .by, .cta, .meta, .reveal, .window, .msg, .ms div, .fi, .bubble, .panel { opacity: 1 !important; transform: none !important; filter: none !important; } }
 </style>
 </head>
 <body>
 <div class="aurora"></div>
 <canvas id="sky" aria-hidden="true"></canvas>
 
-<nav>
+<nav id="nav">
   <a class="brand" href="#top"><img src="icon.png" alt="" />IB MASTER</a>
-  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#updates">Updates</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#safe">Safety</a><a href="#faq">FAQ</a><a href="#whatsnew">What's new</a><a class="pill" href="#download">Download</a></div>
 </nav>
 
 <main id="top">
   <header class="hero">
     <h1 id="title" aria-label="IB MASTER"></h1>
-    <p class="tag">Your whole IB Diploma, in one place.</p>
+    <p class="tag">Your whole IB Diploma, <b>in one place.</b></p>
     <p class="by">made by <b>VANSH</b></p>
     <div class="cta">
       <a class="btn primary" id="main-dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Download IB MASTER</span></a>
-      <a class="btn" href="#features">See what it does</a>
+      <a class="btn" href="#features">Take the tour</a>
     </div>
     <p class="meta" id="meta">Free · Mac (Apple silicon &amp; Intel) and Windows · updates itself</p>
-    <div class="scroll" aria-hidden="true"></div>
   </header>
 
-  <section id="features">
-    <p class="kicker reveal">Everything for the DP</p>
-    <h2 class="reveal">One app instead of twelve tabs</h2>
-    <p class="sub reveal">Built by an IB student for IB students — around command terms, mark schemes, the core and the way the Diploma is actually assessed.</p>
+  <!-- animated app window -->
+  <div class="window" id="window" aria-label="IB MASTER dashboard preview">
+    <div class="titlebar"><i></i><i></i><i></i><span>IB MASTER</span></div>
+    <div class="app">
+      <div class="side">
+        <div class="on">▦ Dashboard</div><div>✦ AI Tutor</div><div>✎ Notes</div><div>☷ Documents</div><div>❏ Flashcards</div><div>↗ Grade Tracker</div><div>✓ Exam Simulator</div><div>🎙 Oral Practice</div>
+        <hr /><div><span class="dot" style="background:var(--blue)"></span>Economics HL</div><div><span class="dot" style="background:var(--green)"></span>ESS HL</div><div><span class="dot" style="background:var(--amber)"></span>Spanish ab initio</div>
+      </div>
+      <div class="dash">
+        <div><small id="today">Today</small><h4>Good evening, Alex</h4></div>
+        <div class="stats">
+          <div class="stat"><p>Predicted points</p><b><span class="count" data-to="36">0</span><em>/42</em></b></div>
+          <div class="stat"><p>Exams in</p><b><span class="count" data-to="148">0</span> <em>days</em></b></div>
+          <div class="stat"><svg class="ring" viewBox="0 0 44 44"><circle class="bg" cx="22" cy="22" r="18"/><circle class="fgc" cx="22" cy="22" r="18"/></svg><p>Today's study</p><b><span class="count" data-to="84">0</span><em>/120m</em></b></div>
+          <div class="stat"><p>Streak</p><b>🔥 <span class="count" data-to="12">0</span></b></div>
+        </div>
+        <div class="focus">
+          <div class="fi" style="transition-delay:.9s"><i style="background:rgba(224,122,95,.2)">⚠</i><div>Prepare: Econ Paper 2 mock<small>in 3 days</small></div></div>
+          <div class="fi" style="transition-delay:1.05s"><i style="background:rgba(154,154,255,.2)">❏</i><div>Review 24 flashcards<small>about 6 min</small></div></div>
+          <div class="fi" style="transition-delay:1.2s"><i style="background:rgba(242,165,65,.2)">↗</i><div>Lift ESS: estimated 5, target 6<small>your biggest gap</small></div></div>
+          <div class="fi" style="transition-delay:1.35s"><i style="background:rgba(108,192,112,.2)">✓</i><div>IA draft feedback ready<small>criterion B: 5/6</small></div></div>
+        </div>
+        <div class="subjects">
+          <div class="sub"><div class="row"><span>Economics HL</span><b>7<em>/6</em></b></div><div class="bar"><i style="--w:86%;background:var(--blue)"></i></div></div>
+          <div class="sub"><div class="row"><span>ESS HL</span><b>5<em>/6</em></b></div><div class="bar"><i style="--w:58%;background:var(--green)"></i></div></div>
+          <div class="sub"><div class="row"><span>Math AI SL</span><b>6<em>/7</em></b></div><div class="bar"><i style="--w:72%;background:var(--violet)"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="counters">
+      <div class="counter reveal"><b class="count" data-to="12">0</b><p>study tools in one app</p></div>
+      <div class="counter reveal"><b class="count" data-to="28">0</b><p>IB subjects supported</p></div>
+      <div class="counter reveal"><b class="count" data-to="10">0</b><p>AI tutor modes</p></div>
+      <div class="counter reveal"><b>0</b><p>tabs you'll need open</p></div>
+    </div>
+  </section>
+
+  <section id="features" style="padding-top:40px">
+    <p class="kicker reveal">The tour</p>
+    <h2 class="reveal">Built around how the IB<br/>is actually assessed</h2>
+    <p class="lead reveal">Command terms, mark schemes, markbands, the core — IB MASTER speaks the Diploma's language, so every minute of study counts for marks.</p>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(154,154,255,.15);color:#c9c9ff">✦ AI Tutor</span>
+        <h3>A tutor that teaches on a whiteboard</h3>
+        <p>Ask anything about your subjects. It explains step by step, draws diagrams like a teacher sharing their screen, and answers the way examiners reward.</p>
+        <ul><li>10 modes: teach, Socratic, exam answer, mark my answer…</li><li>Knows IB command terms and your exact subjects</li><li>“Make notes on…” saves finished notes for you</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>AI Tutor · Economics HL</span></div>
+        <div class="msg me" style="animation-delay:.2s">Explain why a price ceiling causes a shortage</div>
+        <div class="msg ai" style="animation-delay:1s">Set below equilibrium, Qd rises to Q₂ while Qs falls to Q₁ — the gap is the shortage. Watch the board 👇</div>
+        <div class="board"><svg viewBox="0 0 400 150">
+          <line x1="40" y1="14" x2="40" y2="134" stroke="#333" stroke-width="2" style="animation-delay:1.6s"/><line x1="40" y1="134" x2="380" y2="134" stroke="#333" stroke-width="2" style="animation-delay:1.8s"/>
+          <path d="M70 30 L330 124" stroke="#4d6bff" stroke-width="3" style="animation-delay:2.1s"/><path d="M70 124 L330 30" stroke="#e46fa8" stroke-width="3" style="animation-delay:2.5s"/>
+          <line x1="40" y1="100" x2="370" y2="100" stroke="#f2a541" stroke-width="2.5" style="animation-delay:3s"/>
+          <text x="334" y="122" fill="#4d6bff" style="animation-delay:2.8s">D</text><text x="334" y="34" fill="#e46fa8" style="animation-delay:3s">S</text>
+          <text x="300" y="94" fill="#c27a10" style="animation-delay:3.5s">Pmax</text><text x="150" y="118" fill="#e07a5f" style="animation-delay:3.8s">◀ shortage ▶</text>
+        </svg></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(95,168,211,.15);color:#a9d6f0">☷ Textbooks</span>
+        <h3>Chat with your whole textbook</h3>
+        <p>Upload books, guides and notes — even 700-page or scanned ones. Ask about “7.1” or a chapter by name and get answers that cite the exact page.</p>
+        <ul><li>Every answer links to the page it came from</li><li>Understands chapters, sections and comic panels</li><li>Huge books stay on your computer</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>ESS Textbook · page 231</span></div>
+        <div class="pages">
+          <div class="page"><div class="h"></div><div class="l"></div><div class="l" style="width:90%"></div><div class="l hl" style="width:82%;animation-delay:.4s"></div><div class="l hl" style="width:70%"></div><div class="l"></div><div class="l" style="width:76%"></div><div class="l"></div><div class="l" style="width:64%"></div><div class="pn">231</div></div>
+          <div><div class="msg me" style="animation-delay:.3s;max-width:100%">explain 7.1</div><div class="msg ai" style="animation-delay:1.2s;max-width:100%">7.1 Natural resources: renewable vs non-renewable, and how their value changes over time<span class="cite">p.231</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(242,165,65,.15);color:#f7cf8f">✓ Exams</span>
+        <h3>Genuine past papers, marked by the real mark scheme</h3>
+        <p>Practise official IB papers you own — the app checks they're genuine, pairs the mark scheme, times you, and marks with M1, A1 and markbands like an examiner. Or generate fresh IB-style questions at Easy, Medium or Hard.</p>
+        <ul><li>Questions taken exactly as printed, with the original page beside them</li><li>Answer by typing or photographing your working</li><li>Shows the official mark scheme after you submit</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>Exam Simulator · verified past paper</span></div>
+        <div class="paper">
+          <div class="code">M23/3/ECONO/HP2/ENG/TZ1/XX</div>
+          <div class="q">3 (b) Using a diagram, explain how a subsidy affects consumers. <em>[4]</em></div>
+          <div class="ms">
+            <div style="animation-delay:.6s"><b style="background:#2e8a43">✓</b> Correctly labelled diagram with shift of supply <b style="background:#4d4dbb">M1</b></div>
+            <div style="animation-delay:1.1s"><b style="background:#2e8a43">✓</b> Lower price, higher quantity identified <b style="background:#4d4dbb">A1</b></div>
+            <div style="animation-delay:1.6s"><b style="background:#2e8a43">✓</b> Explanation of consumer surplus gain <b style="background:#4d4dbb">R1</b></div>
+            <div style="animation-delay:2.1s"><b style="background:#c94a3a">✗</b> Missing: incidence on consumers <b style="background:#999">A0</b></div>
+          </div>
+          <div class="score"><b><span class="count" data-to="3" data-delay="2600">0</span>/4</b><span class="chip">Official mark scheme</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(228,111,168,.15);color:#f5b3d3">📸 Photo marking</span>
+        <h3>Snap your handwritten answer. Get it marked.</h3>
+        <p>Do questions on paper the way you will in the exam, then photograph your working. The AI reads your handwriting and marks it point by point — including method marks.</p>
+        <ul><li>Works with any question and mark scheme</li><li>Tells you exactly which marks you missed</li><li>Shows the full-mark answer</li></ul>
+      </div>
+      <div class="demo reveal" data-demo style="display:grid;place-items:center">
+        <div class="phone">
+          <div class="hw" style="top:26px">PED = %ΔQd / %ΔP</div><div class="tick" style="top:24px;animation-delay:1.2s">✓</div>
+          <div class="hw" style="top:62px">= −20% / 10%</div><div class="tick" style="top:60px;animation-delay:1.8s">✓</div>
+          <div class="hw" style="top:98px">= −2 → elastic</div><div class="tick" style="top:96px;animation-delay:2.4s">✓</div>
+          <div class="hw" style="top:134px">so revenue falls</div><div class="tick" style="top:132px;animation-delay:3s">✓</div>
+          <div class="scan"></div>
+          <div class="mark"><b style="font-size:16px">4/4</b> · M1 A1 A1 R1<br/><span style="color:#2e8a43">Full marks — clear working.</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(108,192,112,.15);color:#bdf0c0">❏ Flashcards</span>
+        <h3>Flashcards that remember for you</h3>
+        <p>FSRS spaced repetition schedules each card right before you'd forget it. Make decks from your notes, or from any page of a textbook in one click.</p>
+        <ul><li>Cards cite the textbook page they came from</li><li>Daily review fits in minutes</li><li>Command-term trainer for “evaluate” vs “discuss”</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>Review · Biology HL</span></div>
+        <div class="cards3d"><div class="flash"><div class="front">What is the role of ATP synthase in chemiosmosis?</div><div class="back">Protons diffuse back through ATP synthase down their gradient, providing energy to phosphorylate ADP → ATP. <span style="color:#8fd896">(p. 312)</span></div></div></div>
+        <div class="rate"><span>Again</span><span>Hard</span><span class="good">Good</span><span>Easy</span></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(155,127,230,.18);color:#d3c4ff">↗ Grades</span>
+        <h3>Know where you stand — honestly</h3>
+        <p>Upload your school report and IB MASTER reads every grade and mark. Estimates come from your real results and grade boundaries — never invented — with a confidence level.</p>
+        <ul><li>Predicted total out of 42 vs your target</li><li>Weekly report of study time and progress</li><li>Planner imports your school calendar</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>Grade Tracker</span></div>
+        <div class="chart"><svg viewBox="0 0 400 190" preserveAspectRatio="none">
+          <line class="gl" x1="0" y1="40" x2="400" y2="40"/><line class="gl" x1="0" y1="95" x2="400" y2="95"/><line class="gl" x1="0" y1="150" x2="400" y2="150"/>
+          <path class="ln" d="M0 150 C60 140 90 120 140 118 S230 80 270 70 S350 45 400 38" stroke="#5fa8d3"/>
+          <path class="ln" d="M0 165 C70 160 110 150 160 132 S250 120 300 100 S370 84 400 78" stroke="#6cc070" style="animation-delay:.4s"/>
+          <path class="ln" d="M0 120 C50 118 100 112 150 96 S240 90 290 74 S360 60 400 52" stroke="#9b7fe6" style="animation-delay:.8s"/>
+        </svg></div>
+        <div class="total"><b><span class="count" data-to="36" data-delay="600">0</span>/42</b><small>predicted · target 38 · +3 core possible</small></div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(224,122,95,.15);color:#f3b6a5">🎙 Oral practice</span>
+        <h3>Rehearse your Individual Oral</h3>
+        <p>For Language B and ab initio: get a picture stimulus, 15 minutes of prep, then speak. The examiner asks follow-ups out loud in your language, and you get feedback on criteria A, B1, B2 and C.</p>
+        <ul><li>Speech-to-text in Spanish, French, German, Mandarin…</li><li>Corrections with the better phrasing</li><li>Vocabulary to learn for next time</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>Oral practice · Spanish ab initio</span></div>
+        <div class="wave" id="wave"></div>
+        <div class="crit">
+          <div><span>A · Language</span><div class="bar"><i style="--w:75%;background:var(--accent)"></i></div><b>9/12</b></div>
+          <div><span>B1 · Visual stimulus</span><div class="bar"><i style="--w:83%;background:var(--pink)"></i></div><b>5/6</b></div>
+          <div><span>B2 · Conversation</span><div class="bar"><i style="--w:66%;background:var(--blue)"></i></div><b>4/6</b></div>
+          <div><span>C · Interaction</span><div class="bar"><i style="--w:83%;background:var(--green)"></i></div><b>5/6</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="copy reveal">
+        <span class="label" style="background:rgba(154,154,255,.15);color:#c9c9ff">✎ Notes</span>
+        <h3>Notes that think with you</h3>
+        <p>Rich notes with maths, tables and links that grow into a knowledge graph. Highlight anything and ask the AI — then keep the conversation going right beside your note.</p>
+        <ul><li>Explain, simplify, quiz me, make flashcards</li><li>Follow-up questions about the highlighted text</li><li>Insert answers straight into your note</li></ul>
+      </div>
+      <div class="demo reveal" data-demo>
+        <div class="top"><i></i><i></i><i></i><span>Notes · Theory of Knowledge</span></div>
+        <div class="note">
+          <h5>Knowledge and the knower</h5>
+          <mark>Confirmation bias shapes which evidence we notice</mark>, so two knowers can reach different conclusions from the same data.
+          <div class="bubble"><span class="ask">✦ Ask AI…</span><span>Explain</span><span>Examples</span><span>Flashcards</span></div>
+          <div class="panel"><b style="color:var(--fg)">You:</b> give a real-life example for my TOK essay<br/><b style="color:var(--fg)">AI:</b> Investors holding a stock often read neutral news as positive…</div>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="reveal" style="margin-top:130px">…and everything else</h2>
     <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="safe">
+    <p class="kicker reveal">Safe &amp; private</p>
+    <h2 class="reveal">Your work stays yours</h2>
+    <p class="lead reveal">Built for students — with academic integrity and privacy as defaults, not settings.</p>
+    <div class="safe">
+      <div class="reveal"><span class="shield">🔒</span><b>Private by design</b><p>Every note, grade and document is visible only to you. Database rules enforce it for every single row.</p></div>
+      <div class="reveal"><span class="shield">🎓</span><b>Academic integrity</b><p>The IA, EE and TOK tools give feedback and ask questions — they never write your coursework for you.</p></div>
+      <div class="reveal"><span class="shield">🔑</span><b>Your AI keys, encrypted</b><p>If you connect your own Claude or OpenAI key it's encrypted on the server and never sent back to the browser.</p></div>
+      <div class="reveal"><span class="shield">✍️</span><b>Signed updates</b><p>Updates are digitally signed and checked before installing. If a new version ever fails, the app rolls back automatically.</p></div>
+    </div>
   </section>
 
   <section id="download">
     <p class="kicker reveal">Download</p>
     <h2 class="reveal">Install in under a minute</h2>
-    <p class="sub reveal">Only the installer is downloaded — nothing else. Your notes and grades sync to your own account.</p>
+    <p class="lead reveal">Free. Only the installer is downloaded. Sign up inside the app and your work syncs to your own private account.</p>
     <div class="steps">
       <div class="os reveal">
         <h3>🍎 Mac</h3>
@@ -136,17 +523,17 @@
           <li>First launch: <b>right-click the app → Open</b> (or System Settings → Privacy &amp; Security → <b>Open Anyway</b>).</li>
         </ol>
         <a class="btn primary dl" data-os="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Mac</a>
-        <p class="note">macOS 13 or later · Apple silicon and Intel</p>
+        <p class="note2">macOS 13 or later · Apple silicon and Intel · ~125 MB</p>
       </div>
       <div class="os reveal">
         <h3>🪟 Windows</h3>
         <ol>
           <li>Download <b>IB-MASTER-Setup.exe</b> and run it.</li>
-          <li>If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>.</li>
-          <li>Choose where to install, then open IB MASTER from the Start menu or desktop.</li>
+          <li>If you see “Windows protected your PC”, click <b>More info → Run anyway</b>.</li>
+          <li>Choose where to install, then open IB MASTER from the Start menu.</li>
         </ol>
         <a class="btn primary dl" data-os="win" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Windows</a>
-        <p class="note">Windows 10 or 11 · 64-bit</p>
+        <p class="note2">Windows 10 or 11 · 64-bit · ~120 MB</p>
       </div>
     </div>
   </section>
@@ -156,10 +543,10 @@
     <h2 class="reveal">New features arrive by themselves</h2>
     <div class="updates">
       <div class="reveal">
-        <p class="sub" style="text-align:left;margin:0">Install once. When a new version is published, IB MASTER downloads it quietly in the background and switches to it the next time you open the app — no reinstalling.</p>
-        <p class="sub" style="text-align:left;margin-top:14px">Every update is <b style="color:var(--fg)">digitally signed</b>. The app checks the signature and the file before installing, and if a new version ever fails to start it goes straight back to the last one that worked.</p>
+        <p class="lead" style="text-align:left;margin:0">Install once. When a new version is published, IB MASTER downloads it quietly in the background and switches to it the next time you open the app — no reinstalling.</p>
+        <p class="lead" style="text-align:left;margin-top:14px">Want it right now? Use <b style="color:var(--fg)">Help → Check for Updates…</b></p>
       </div>
-      <div class="pipe reveal" id="pipe">
+      <div class="pipe reveal">
         <div class="line"></div>
         <div class="row"><div class="dot">1</div><span><b>New version published</b> — with release notes</span></div>
         <div class="row"><div class="dot">2</div><span><b>Your app notices</b> — checks every few hours</span></div>
@@ -168,64 +555,107 @@
       </div>
     </div>
   </section>
+
+  <section id="whatsnew">
+    <p class="kicker reveal">What's new</p>
+    <h2 class="reveal">Recent updates</h2>
+    <div class="log" id="log"><div class="rel reveal"><p>Loading release notes…</p></div></div>
+  </section>
+
+  <section id="faq">
+    <p class="kicker reveal">FAQ</p>
+    <h2 class="reveal">Questions</h2>
+    <div class="faq">
+      <details class="reveal"><summary>Is IB MASTER free?</summary><p>Yes — the app is free to download and use. The AI features run on an AI account: depending on how the app is set up for you, that's either the built-in AI (with a fair daily limit) or your own ChatGPT, Claude or OpenAI account, connected in Settings → AI account.</p></details>
+      <details class="reveal"><summary>Is this an official IB product?</summary><p>No. IB MASTER is an independent study tool made by a student. It isn't affiliated with or endorsed by the International Baccalaureate Organization, and AI marking is an estimate — not an official IB mark.</p></details>
+      <details class="reveal"><summary>Where do the past papers come from?</summary><p>You upload your own copies (from your school or the IB store). IB past papers are copyrighted, so none are bundled. The app checks each paper's official reference code and only marks with the matching official mark scheme.</p></details>
+      <details class="reveal"><summary>Which subjects does it support?</summary><p>All six groups — 28 subjects including Language A, Language B and ab initio, Economics, Business, Psychology, History, ESS, the sciences, both Maths courses and the Arts — plus TOK, the Extended Essay, Internal Assessments and CAS.</p></details>
+      <details class="reveal"><summary>Will it write my IA or EE?</summary><p>No. The coursework tools give criterion-based feedback, word counts, citation checks and questions to push your thinking — but the writing stays yours, in line with IB academic-integrity rules.</p></details>
+      <details class="reveal"><summary>Does it work on iPad or phone?</summary><p>Right now IB MASTER is for Mac and Windows. A version for iPad and phones is planned.</p></details>
+      <details class="reveal"><summary>How do updates work?</summary><p>Automatically. The app checks for new versions every few hours, verifies the digital signature, and switches to the new version the next time you open it. Your notes and grades are never touched by an update.</p></details>
+    </div>
+  </section>
 </main>
 
 <footer>
   <p class="sig">made by <b>VANSH</b></p>
   <p id="ver">Latest version: checking…</p>
-  <p>IB MASTER is an independent study tool. It is not affiliated with, endorsed by or connected to the International Baccalaureate Organization. “IB” and “International Baccalaureate” are trademarks of the International Baccalaureate Organization. AI marking is an estimate, not an official IB result.</p>
+  <p>IB MASTER is an independent study tool and is not affiliated with, endorsed by or connected to the International Baccalaureate Organization. “IB” and “International Baccalaureate” are trademarks of the International Baccalaureate Organization. AI marking is an estimate, not an official IB result.</p>
 </footer>
 
 <script>
 (() => {
-  const REPO = "Vanshworkff/ib-master"; // owner/name of the downloads repository
+  const REPO = "Vanshworkff/ib-master";
   const DL = { mac: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-mac.dmg`, win: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-Setup.exe` };
   const isWin = /Windows/i.test(navigator.userAgent), isMac = /Mac/i.test(navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent);
   document.querySelectorAll(".dl").forEach((a) => { a.href = DL[a.dataset.os]; });
   const main = document.getElementById("main-dl");
   if (isMac || isWin) { main.href = isMac ? DL.mac : DL.win; main.querySelector("span").textContent = `Download for ${isMac ? "Mac" : "Windows"}`; }
-  fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => r.ok ? r.json() : null).then((r) => {
-    if (!r) return;
-    const v = (r.tag_name || "").replace(/^v/, ""), d = new Date(r.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
-    document.getElementById("ver").textContent = `Latest version: ${v} · released ${d}`;
+  const nav = document.getElementById("nav");
+  addEventListener("scroll", () => nav.classList.toggle("solid", scrollY > 40), { passive: true });
+  document.getElementById("today").textContent = new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" });
+
+  // release info + changelog
+  const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+  fetch(`https://api.github.com/repos/${REPO}/releases?per_page=6`).then((r) => r.ok ? r.json() : []).then((rels) => {
+    const log = document.getElementById("log");
+    if (!rels.length) { log.innerHTML = `<div class="rel in"><p>The first release is on its way.</p></div>`; return; }
+    const v = rels[0].tag_name.replace(/^v/, "");
+    document.getElementById("ver").textContent = `Latest version: ${v} · released ${new Date(rels[0].published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}`;
     document.getElementById("meta").textContent = `Free · version ${v} · Mac (Apple silicon & Intel) and Windows · updates itself`;
+    log.innerHTML = rels.map((r) => `<div class="rel reveal in"><div class="h"><b>${esc(r.name || r.tag_name)}</b><span>${new Date(r.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}</span></div><p>${esc(r.body || "")}</p></div>`).join("");
   }).catch(() => { document.getElementById("ver").textContent = ""; });
 
   // title letters
   const t = document.getElementById("title");
   [..."IB MASTER"].forEach((ch, i) => { const s = document.createElement("span"); if (ch === " ") { s.className = "sp"; s.innerHTML = "&nbsp;"; } else { s.textContent = ch; if (i < 2) s.className = "ib"; } s.style.animationDelay = (0.5 + i * 0.07) + "s"; t.appendChild(s); });
 
-  // feature cards
+  // everything-else cards
   const F = [
-    ["🤖", "#9a9aff", "AI tutor that knows the IB", "Ten modes — Socratic, exam answers, mark my answer — with a whiteboard that draws and explains like a teacher."],
-    ["📝", "#e07a5f", "Notes that link together", "Rich notes with maths, tables and a knowledge graph. Highlight anything and ask the AI, then keep the conversation going."],
-    ["📚", "#5fa8d3", "Chat with your textbooks", "Upload whole books — even scanned or 700-page ones. Ask about “7.1” or a chapter by name and get page-cited answers."],
-    ["🧪", "#f2a541", "Exams with real past papers", "Practise genuine IB papers marked against the official mark scheme, or fresh IB-style questions — Easy, Medium or Hard."],
-    ["📸", "#e46fa8", "Snap your handwritten answer", "Photograph your working and get it marked point-by-point, with the full-mark answer."],
-    ["🗣️", "#6cc070", "Oral practice", "Rehearse the Individual Oral: picture stimulus, timed prep, spoken conversation and feedback on criteria A–C."],
-    ["📈", "#9b7fe6", "Transparent grade tracker", "Upload your school report; estimates come from your real marks and boundaries — never invented."],
-    ["🧠", "#5fa8d3", "Flashcards that remember for you", "FSRS spaced repetition, generated from your notes or any page of a textbook."],
-    ["🎓", "#e07a5f", "TOK · EE · IA · CAS", "Criterion-by-criterion draft feedback, word counts and citation checks — feedback only, never writing it for you."],
-    ["⏱️", "#f2a541", "Planner & focus timer", "Import your school calendar, auto-reschedule missed sessions and track focus time per subject."],
-    ["🎯", "#e46fa8", "Command-term trainer", "Know exactly what “evaluate”, “discuss” and “to what extent” want — the difference is marks."],
-    ["🛠️", "#6cc070", "Fixes itself", "If something goes wrong, “Ask AI to fix” explains it and offers a one-click fix."],
+    ["🧭", "#9a9aff", "Focus next", "Your dashboard picks what to do now from deadlines, gaps and reviews."],
+    ["⏱️", "#f2a541", "Focus timer", "Pomodoro sessions logged per subject, counting toward your streak."],
+    ["📅", "#5fa8d3", "Smart planner", "Imports your school calendar and reschedules missed sessions."],
+    ["🧾", "#6cc070", "IA & EE checker", "Criterion feedback, word count and citation check on your draft."],
+    ["🧠", "#e46fa8", "Knowledge graph", "See how ideas connect across subjects and TOK."],
+    ["🎯", "#e07a5f", "Command terms", "Drill “evaluate”, “discuss” and “to what extent” until they stick."],
+    ["📊", "#9b7fe6", "Weekly report", "Study time, grades and next week's focus — save as PDF."],
+    ["🛠️", "#6cc070", "Ask AI to fix", "If anything breaks, it explains the problem and offers a one-click fix."],
   ];
   const cards = document.getElementById("cards");
   F.forEach(([ico, col, h, p], i) => {
     const c = document.createElement("div"); c.className = "card reveal"; c.style.transitionDelay = (i % 4) * 70 + "ms";
-    c.innerHTML = `<div class="ico" style="background:${col}22;box-shadow:0 0 30px -8px ${col}">${ico}</div><h3>${h}</h3><p>${p}</p>`;
+    c.innerHTML = `<div class="ico" style="background:${col}22;box-shadow:0 0 30px -8px ${col}">${ico}</div><h4>${h}</h4><p>${p}</p>`;
     c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`); });
     cards.appendChild(c);
   });
 
-  // reveal on scroll
-  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  // oral waveform
+  const wave = document.getElementById("wave");
+  for (let i = 0; i < 34; i++) { const b = document.createElement("i"); b.style.setProperty("--h", `${18 + Math.round(Math.abs(Math.sin(i * 1.7)) * 60)}px`); b.style.animationDelay = `${(i % 9) * 0.08}s`; wave.appendChild(b); }
 
-  // particle sky: stars + a graduation cap that forms from particles behind the title
+  // count-up numbers
+  function countUp(el) {
+    if (el.dataset.done) return; el.dataset.done = "1";
+    const to = Number(el.dataset.to), delay = Number(el.dataset.delay || 0), dur = 1400;
+    setTimeout(() => { const s = performance.now(); const tick = (n) => { const k = Math.min(1, (n - s) / dur); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }, delay);
+  }
+
+  // reveal on scroll; demos replay when they come into view
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    const el = e.target;
+    if (el.hasAttribute("data-demo")) {
+      if (e.isIntersecting) { el.classList.add("in"); el.classList.remove("run"); void el.offsetWidth; el.classList.add("run"); el.querySelectorAll(".count").forEach((c) => { delete c.dataset.done; countUp(c); }); }
+      return;
+    }
+    if (e.isIntersecting) { el.classList.add("in"); el.querySelectorAll(".count").forEach(countUp); if (el.classList.contains("count")) countUp(el); io.unobserve(el); }
+  }), { threshold: 0.25 });
+  document.querySelectorAll(".reveal, .window, .pipe").forEach((el) => io.observe(el));
+  document.querySelectorAll(".counter .count").forEach((c) => io.observe(c));
+
+  // particle sky + cap logo
   const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let W, H, DPR, P = [], stars = [], t0 = performance.now(), scrollY0 = 0;
+  let W, H, DPR, P = [], stars = [], t0 = performance.now(), sy = 0;
   const COLORS = ["#bdbdff", "#ffffff", "#c9c9ff", "#e46fa8", "#5fa8d3", "#6cc070", "#f2a541"];
   function capPoints(size) {
     const off = document.createElement("canvas"); off.width = off.height = size; const o = off.getContext("2d");
@@ -240,33 +670,32 @@
   }
   function setup() {
     DPR = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
-    const size = Math.min(380, innerWidth * .62) * DPR, cx = W / 2, cy = H * .34;
-    const pts = capPoints(Math.round(size));
-    P = pts.map(([x, y]) => ({ x: Math.random() * W, y: Math.random() * H, tx: cx + x, ty: cy + y, c: Math.random() < .85 ? "#c4c4ff" : "#ffffff", s: 1.6 * DPR, ph: Math.random() * 7, d: Math.random() * .5 }));
-    for (let i = 0; i < 160; i++) P.push({ x: Math.random() * W, y: Math.random() * H, free: true, vx: (Math.random() - .5) * .25 * DPR, vy: (Math.random() - .5) * .25 * DPR, c: COLORS[i % COLORS.length], s: (Math.random() * 1.4 + .6) * DPR, ph: Math.random() * 7 });
+    const size = Math.min(360, innerWidth * .6) * DPR, cx = W / 2, cy = H * .32;
+    P = capPoints(Math.round(size)).map(([x, y]) => ({ x: Math.random() * W, y: Math.random() * H, tx: cx + x, ty: cy + y, c: Math.random() < .85 ? "#c4c4ff" : "#ffffff", s: 1.6 * DPR, ph: Math.random() * 7, d: Math.random() * .5 }));
+    for (let i = 0; i < 150; i++) P.push({ x: Math.random() * W, y: Math.random() * H, free: true, vx: (Math.random() - .5) * .25 * DPR, vy: (Math.random() - .5) * .25 * DPR, c: COLORS[i % COLORS.length], s: (Math.random() * 1.4 + .6) * DPR });
     stars = Array.from({ length: Math.round(innerWidth * innerHeight / 6000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 * DPR + .2, tw: Math.random() * 7 }));
   }
   setup(); addEventListener("resize", setup);
-  addEventListener("scroll", () => { scrollY0 = scrollY; }, { passive: true });
+  addEventListener("scroll", () => { sy = scrollY; }, { passive: true });
   const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
   function frame(now) {
     const t = reduce ? 5000 : now - t0;
     ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(7,7,11,.5)"; ctx.fillRect(0, 0, W, H);
     for (const s of stars) { ctx.globalAlpha = .25 + .3 * Math.sin(t / 900 + s.tw); ctx.fillStyle = "#d0d0ff"; ctx.fillRect(s.x, s.y, s.r, s.r); }
-    const fade = Math.max(0, 1 - scrollY0 / (innerHeight * .8)); // cap fades as you scroll
+    const fade = Math.max(0, 1 - sy / (innerHeight * .7));
     ctx.globalCompositeOperation = "lighter";
     for (const p of P) {
       if (p.free) { p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H; ctx.globalAlpha = .45; }
       else {
+        if (fade <= 0) continue;
         const k = ease((t / 1000 - p.d) / 1.6);
-        const tx = p.tx + Math.sin(t / 900 + p.ph) * .6 * DPR, ty = p.ty + Math.cos(t / 1000 + p.ph) * .6 * DPR - scrollY0 * .3 * DPR;
+        const tx = p.tx + Math.sin(t / 900 + p.ph) * .6 * DPR, ty = p.ty + Math.cos(t / 1000 + p.ph) * .6 * DPR - sy * .4 * DPR;
         p.x += (tx - p.x) * (.04 + k * .12); p.y += (ty - p.y) * (.04 + k * .12);
         ctx.globalAlpha = .9 * fade;
       }
       ctx.fillStyle = p.c; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
     }
-    ctx.globalAlpha = 1;
-    requestAnimationFrame(frame);
+    ctx.globalAlpha = 1; requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 })();
