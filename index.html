@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>IB MASTER — your whole IB Diploma in one place</title>
+<meta name="description" content="IB MASTER: notes, an AI tutor, flashcards, exam practice with genuine past papers, grade tracking and IA/EE support for IB Diploma students. Free download for Mac and Windows." />
+<meta property="og:title" content="IB MASTER" />
+<meta property="og:description" content="Your whole IB Diploma, in one place. Made by VANSH." />
+<meta name="theme-color" content="#07070b" />
+<link rel="icon" href="icon.png" />
+<style>
+  :root { --bg: #07070b; --fg: #f0f0f5; --muted: #9a9aab; --faint: #6c6c7a; --line: rgba(255,255,255,.08); --accent: #9a9aff; --ease: cubic-bezier(.16,1,.3,1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; line-height: 1.5; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  canvas#sky { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .aurora { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(30px); opacity: .9;
+    background: radial-gradient(35% 30% at 50% 30%, rgba(120,120,255,.20), transparent 70%), radial-gradient(28% 24% at 20% 70%, rgba(228,111,168,.10), transparent 70%), radial-gradient(28% 24% at 80% 60%, rgba(95,168,211,.12), transparent 70%);
+    animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: rotate(4deg) scale(1.08); } }
+  main { position: relative; z-index: 1; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; padding: 14px 28px;
+    backdrop-filter: blur(14px); background: rgba(7,7,11,.55); border-bottom: 1px solid var(--line); }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .04em; }
+  nav .brand img { width: 26px; height: 26px; border-radius: 7px; }
+  nav .links { display: flex; gap: 22px; font-size: 14px; color: var(--muted); }
+  nav .links a:hover { color: var(--fg); }
+
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 0 20px 9vh; }
+  h1 { font-size: clamp(48px, 9vw, 104px); font-weight: 900; letter-spacing: .03em; line-height: 1; display: flex; justify-content: center; flex-wrap: wrap; }
+  h1 span { display: inline-block; opacity: 0; transform: translateY(30px) rotateX(70deg); filter: blur(12px); animation: letter 1s var(--ease) forwards; }
+  h1 .ib { background: linear-gradient(180deg, #fff 10%, #b4b4ff 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .sp { width: .28em; }
+  @keyframes letter { to { opacity: 1; transform: none; filter: blur(0); } }
+  .tag { margin-top: 18px; font-size: clamp(17px, 2.2vw, 22px); color: var(--muted); opacity: 0; animation: rise .9s var(--ease) 1.2s forwards; }
+  .by { margin-top: 12px; font-size: 12px; letter-spacing: .4em; text-transform: uppercase; color: var(--faint); opacity: 0; animation: rise .9s var(--ease) 1.5s forwards; }
+  .by b { color: #d6d6ff; letter-spacing: .45em; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .cta { margin-top: 34px; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; opacity: 0; animation: rise .9s var(--ease) 1.75s forwards; }
+  .btn { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 14px; font-weight: 650; font-size: 16px; border: 1px solid var(--line);
+    background: rgba(255,255,255,.04); transition: transform .25s var(--ease), background .25s, border-color .25s, box-shadow .25s; overflow: hidden; }
+  .btn:hover { transform: translateY(-2px); border-color: rgba(154,154,255,.5); box-shadow: 0 10px 40px -10px rgba(120,120,255,.5); }
+  .btn.primary { background: linear-gradient(135deg, #7c7cff, #a879ff); border-color: transparent; color: #fff; box-shadow: 0 10px 40px -12px rgba(140,120,255,.8); }
+  .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.35) 50%, transparent 70%); transform: translateX(-120%); animation: shine 3.2s ease-in-out 2.4s infinite; }
+  @keyframes shine { 0%, 60% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+  .btn svg { width: 20px; height: 20px; }
+  .meta { margin-top: 14px; font-size: 13px; color: var(--faint); opacity: 0; animation: rise .9s var(--ease) 2s forwards; }
+  .scroll { margin-top: 36px; width: 22px; height: 36px; border: 2px solid rgba(255,255,255,.25); border-radius: 12px; position: relative; opacity: 0; animation: rise .9s var(--ease) 2.3s forwards; }
+  .scroll::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; margin-left: -2px; border-radius: 2px; background: #c4c4ff; animation: wheel 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
+
+  section { padding: 110px 24px; max-width: 1160px; margin: 0 auto; }
+  .kicker { font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--accent); text-align: center; }
+  h2 { margin-top: 10px; font-size: clamp(30px, 4.5vw, 50px); font-weight: 850; text-align: center; letter-spacing: -.01em; }
+  .sub { margin: 14px auto 0; max-width: 640px; text-align: center; color: var(--muted); font-size: 17px; }
+  .reveal { opacity: 0; transform: translateY(34px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .grid { margin-top: 56px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { position: relative; padding: 24px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+    transition: transform .35s var(--ease), border-color .35s; overflow: hidden; }
+  .card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(154,154,255,.55), transparent 40%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; }
+  .card:hover { transform: translateY(-4px); }
+  .card:hover::before { opacity: 1; }
+  .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; margin-bottom: 16px; }
+  .card h3 { font-size: 18px; font-weight: 700; }
+  .card p { margin-top: 8px; color: var(--muted); font-size: 14.5px; }
+
+  .steps { margin-top: 54px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .os { padding: 28px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  .os h3 { display: flex; align-items: center; gap: 10px; font-size: 20px; }
+  .os ol { margin: 16px 0 0 20px; color: var(--muted); font-size: 15px; }
+  .os li { margin: 8px 0; padding-left: 4px; }
+  .os li b { color: var(--fg); }
+  .os .btn { margin-top: 20px; }
+  .note { margin-top: 18px; font-size: 13px; color: var(--faint); }
+
+  .updates { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-top: 50px; }
+  .pipe { position: relative; padding: 26px; border-radius: 20px; border: 1px solid var(--line); background: rgba(255,255,255,.025); }
+  .pipe .row { display: flex; align-items: center; gap: 14px; padding: 12px 0; }
+  .pipe .dot { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(154,154,255,.15); color: #c9c9ff; font-weight: 800; font-size: 14px; flex: none; }
+  .pipe .line { position: absolute; left: 42px; top: 50px; bottom: 50px; width: 2px; background: linear-gradient(#9a9aff, #e46fa8); transform-origin: top; transform: scaleY(0); transition: transform 1.6s var(--ease); }
+  .pipe.in .line { transform: scaleY(1); }
+  .pipe .row span { color: var(--muted); font-size: 15px; } .pipe .row b { color: var(--fg); }
+
+  footer { padding: 60px 24px 50px; text-align: center; color: var(--faint); font-size: 13px; border-top: 1px solid var(--line); position: relative; z-index: 1; }
+  footer .sig { font-size: 15px; letter-spacing: .4em; text-transform: uppercase; color: var(--muted); }
+  footer .sig b { background: linear-gradient(90deg, #e46fa8, #b4b4ff, #5fa8d3); -webkit-background-clip: text; background-clip: text; color: transparent; letter-spacing: .45em; }
+  footer p { margin-top: 10px; max-width: 720px; margin-left: auto; margin-right: auto; }
+  @media (max-width: 760px) { .updates { grid-template-columns: 1fr; } nav .links { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } h1 span, .tag, .by, .cta, .meta, .reveal { opacity: 1 !important; transform: none !important; filter: none !important; } }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<nav>
+  <a class="brand" href="#top"><img src="icon.png" alt="" />IB MASTER</a>
+  <div class="links"><a href="#features">Features</a><a href="#download">Download</a><a href="#updates">Updates</a></div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <h1 id="title" aria-label="IB MASTER"></h1>
+    <p class="tag">Your whole IB Diploma, in one place.</p>
+    <p class="by">made by <b>VANSH</b></p>
+    <div class="cta">
+      <a class="btn primary" id="main-dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg><span>Download IB MASTER</span></a>
+      <a class="btn" href="#features">See what it does</a>
+    </div>
+    <p class="meta" id="meta">Free · Mac (Apple silicon &amp; Intel) and Windows · updates itself</p>
+    <div class="scroll" aria-hidden="true"></div>
+  </header>
+
+  <section id="features">
+    <p class="kicker reveal">Everything for the DP</p>
+    <h2 class="reveal">One app instead of twelve tabs</h2>
+    <p class="sub reveal">Built by an IB student for IB students — around command terms, mark schemes, the core and the way the Diploma is actually assessed.</p>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="download">
+    <p class="kicker reveal">Download</p>
+    <h2 class="reveal">Install in under a minute</h2>
+    <p class="sub reveal">Only the installer is downloaded — nothing else. Your notes and grades sync to your own account.</p>
+    <div class="steps">
+      <div class="os reveal">
+        <h3>🍎 Mac</h3>
+        <ol>
+          <li>Download <b>IB-MASTER-mac.dmg</b> and open it.</li>
+          <li>Drag <b>IB MASTER</b> into <b>Applications</b>.</li>
+          <li>First launch: <b>right-click the app → Open</b> (or System Settings → Privacy &amp; Security → <b>Open Anyway</b>).</li>
+        </ol>
+        <a class="btn primary dl" data-os="mac" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Mac</a>
+        <p class="note">macOS 13 or later · Apple silicon and Intel</p>
+      </div>
+      <div class="os reveal">
+        <h3>🪟 Windows</h3>
+        <ol>
+          <li>Download <b>IB-MASTER-Setup.exe</b> and run it.</li>
+          <li>If Windows shows “Windows protected your PC”, click <b>More info → Run anyway</b>.</li>
+          <li>Choose where to install, then open IB MASTER from the Start menu or desktop.</li>
+        </ol>
+        <a class="btn primary dl" data-os="win" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>Download for Windows</a>
+        <p class="note">Windows 10 or 11 · 64-bit</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="updates">
+    <p class="kicker reveal">Always up to date</p>
+    <h2 class="reveal">New features arrive by themselves</h2>
+    <div class="updates">
+      <div class="reveal">
+        <p class="sub" style="text-align:left;margin:0">Install once. When a new version is published, IB MASTER downloads it quietly in the background and switches to it the next time you open the app — no reinstalling.</p>
+        <p class="sub" style="text-align:left;margin-top:14px">Every update is <b style="color:var(--fg)">digitally signed</b>. The app checks the signature and the file before installing, and if a new version ever fails to start it goes straight back to the last one that worked.</p>
+      </div>
+      <div class="pipe reveal" id="pipe">
+        <div class="line"></div>
+        <div class="row"><div class="dot">1</div><span><b>New version published</b> — with release notes</span></div>
+        <div class="row"><div class="dot">2</div><span><b>Your app notices</b> — checks every few hours</span></div>
+        <div class="row"><div class="dot">3</div><span><b>Signature verified</b> — tampered files are rejected</span></div>
+        <div class="row"><div class="dot">4</div><span><b>Ready next launch</b> — “Updated to v…” with what's new</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="sig">made by <b>VANSH</b></p>
+  <p id="ver">Latest version: checking…</p>
+  <p>IB MASTER is an independent study tool. It is not affiliated with, endorsed by or connected to the International Baccalaureate Organization. “IB” and “International Baccalaureate” are trademarks of the International Baccalaureate Organization. AI marking is an estimate, not an official IB result.</p>
+</footer>
+
+<script>
+(() => {
+  const REPO = "Vanshworkff/ib-master"; // owner/name of the downloads repository
+  const DL = { mac: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-mac.dmg`, win: `https://github.com/${REPO}/releases/latest/download/IB-MASTER-Setup.exe` };
+  const isWin = /Windows/i.test(navigator.userAgent), isMac = /Mac/i.test(navigator.userAgent) && !/iPhone|iPad/i.test(navigator.userAgent);
+  document.querySelectorAll(".dl").forEach((a) => { a.href = DL[a.dataset.os]; });
+  const main = document.getElementById("main-dl");
+  if (isMac || isWin) { main.href = isMac ? DL.mac : DL.win; main.querySelector("span").textContent = `Download for ${isMac ? "Mac" : "Windows"}`; }
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`).then((r) => r.ok ? r.json() : null).then((r) => {
+    if (!r) return;
+    const v = (r.tag_name || "").replace(/^v/, ""), d = new Date(r.published_at).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+    document.getElementById("ver").textContent = `Latest version: ${v} · released ${d}`;
+    document.getElementById("meta").textContent = `Free · version ${v} · Mac (Apple silicon & Intel) and Windows · updates itself`;
+  }).catch(() => { document.getElementById("ver").textContent = ""; });
+
+  // title letters
+  const t = document.getElementById("title");
+  [..."IB MASTER"].forEach((ch, i) => { const s = document.createElement("span"); if (ch === " ") { s.className = "sp"; s.innerHTML = "&nbsp;"; } else { s.textContent = ch; if (i < 2) s.className = "ib"; } s.style.animationDelay = (0.5 + i * 0.07) + "s"; t.appendChild(s); });
+
+  // feature cards
+  const F = [
+    ["🤖", "#9a9aff", "AI tutor that knows the IB", "Ten modes — Socratic, exam answers, mark my answer — with a whiteboard that draws and explains like a teacher."],
+    ["📝", "#e07a5f", "Notes that link together", "Rich notes with maths, tables and a knowledge graph. Highlight anything and ask the AI, then keep the conversation going."],
+    ["📚", "#5fa8d3", "Chat with your textbooks", "Upload whole books — even scanned or 700-page ones. Ask about “7.1” or a chapter by name and get page-cited answers."],
+    ["🧪", "#f2a541", "Exams with real past papers", "Practise genuine IB papers marked against the official mark scheme, or fresh IB-style questions — Easy, Medium or Hard."],
+    ["📸", "#e46fa8", "Snap your handwritten answer", "Photograph your working and get it marked point-by-point, with the full-mark answer."],
+    ["🗣️", "#6cc070", "Oral practice", "Rehearse the Individual Oral: picture stimulus, timed prep, spoken conversation and feedback on criteria A–C."],
+    ["📈", "#9b7fe6", "Transparent grade tracker", "Upload your school report; estimates come from your real marks and boundaries — never invented."],
+    ["🧠", "#5fa8d3", "Flashcards that remember for you", "FSRS spaced repetition, generated from your notes or any page of a textbook."],
+    ["🎓", "#e07a5f", "TOK · EE · IA · CAS", "Criterion-by-criterion draft feedback, word counts and citation checks — feedback only, never writing it for you."],
+    ["⏱️", "#f2a541", "Planner & focus timer", "Import your school calendar, auto-reschedule missed sessions and track focus time per subject."],
+    ["🎯", "#e46fa8", "Command-term trainer", "Know exactly what “evaluate”, “discuss” and “to what extent” want — the difference is marks."],
+    ["🛠️", "#6cc070", "Fixes itself", "If something goes wrong, “Ask AI to fix” explains it and offers a one-click fix."],
+  ];
+  const cards = document.getElementById("cards");
+  F.forEach(([ico, col, h, p], i) => {
+    const c = document.createElement("div"); c.className = "card reveal"; c.style.transitionDelay = (i % 4) * 70 + "ms";
+    c.innerHTML = `<div class="ico" style="background:${col}22;box-shadow:0 0 30px -8px ${col}">${ico}</div><h3>${h}</h3><p>${p}</p>`;
+    c.addEventListener("pointermove", (e) => { const r = c.getBoundingClientRect(); c.style.setProperty("--mx", `${e.clientX - r.left}px`); c.style.setProperty("--my", `${e.clientY - r.top}px`); });
+    cards.appendChild(c);
+  });
+
+  // reveal on scroll
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+  // particle sky: stars + a graduation cap that forms from particles behind the title
+  const cv = document.getElementById("sky"), ctx = cv.getContext("2d");
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let W, H, DPR, P = [], stars = [], t0 = performance.now(), scrollY0 = 0;
+  const COLORS = ["#bdbdff", "#ffffff", "#c9c9ff", "#e46fa8", "#5fa8d3", "#6cc070", "#f2a541"];
+  function capPoints(size) {
+    const off = document.createElement("canvas"); off.width = off.height = size; const o = off.getContext("2d");
+    o.scale(size / 64, size / 64); o.fillStyle = o.strokeStyle = "#fff"; o.lineCap = o.lineJoin = "round";
+    o.fill(new Path2D("M32 9 L62 22.5 L32 36 L2 22.5 Z"));
+    o.fill(new Path2D("M15 28.5 L32 36.5 L49 28.5 V40 C49 46.5 41 50.5 32 50.5 C23 50.5 15 46.5 15 40 Z"));
+    o.globalCompositeOperation = "destination-out"; o.lineWidth = 2.6; o.stroke(new Path2D("M13 29.5 L32 38.2 L51 29.5")); o.globalCompositeOperation = "source-over";
+    o.lineWidth = 1.8; o.stroke(new Path2D("M32 22.5 L11 27 V44")); o.beginPath(); o.arc(11, 46.5, 3, 0, 7); o.fill();
+    const d = o.getImageData(0, 0, size, size).data, pts = [], step = Math.max(3, Math.round(3.2 * DPR));
+    for (let y = 0; y < size; y += step) for (let x = 0; x < size; x += step) if (d[(y * size + x) * 4 + 3] > 128) pts.push([x - size / 2, y - size / 2]);
+    return pts.sort(() => Math.random() - .5);
+  }
+  function setup() {
+    DPR = Math.min(2, devicePixelRatio || 1); W = cv.width = innerWidth * DPR; H = cv.height = innerHeight * DPR;
+    const size = Math.min(380, innerWidth * .62) * DPR, cx = W / 2, cy = H * .34;
+    const pts = capPoints(Math.round(size));
+    P = pts.map(([x, y]) => ({ x: Math.random() * W, y: Math.random() * H, tx: cx + x, ty: cy + y, c: Math.random() < .85 ? "#c4c4ff" : "#ffffff", s: 1.6 * DPR, ph: Math.random() * 7, d: Math.random() * .5 }));
+    for (let i = 0; i < 160; i++) P.push({ x: Math.random() * W, y: Math.random() * H, free: true, vx: (Math.random() - .5) * .25 * DPR, vy: (Math.random() - .5) * .25 * DPR, c: COLORS[i % COLORS.length], s: (Math.random() * 1.4 + .6) * DPR, ph: Math.random() * 7 });
+    stars = Array.from({ length: Math.round(innerWidth * innerHeight / 6000) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.2 * DPR + .2, tw: Math.random() * 7 }));
+  }
+  setup(); addEventListener("resize", setup);
+  addEventListener("scroll", () => { scrollY0 = scrollY; }, { passive: true });
+  const ease = (k) => 1 - Math.pow(1 - Math.min(1, Math.max(0, k)), 3);
+  function frame(now) {
+    const t = reduce ? 5000 : now - t0;
+    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(7,7,11,.5)"; ctx.fillRect(0, 0, W, H);
+    for (const s of stars) { ctx.globalAlpha = .25 + .3 * Math.sin(t / 900 + s.tw); ctx.fillStyle = "#d0d0ff"; ctx.fillRect(s.x, s.y, s.r, s.r); }
+    const fade = Math.max(0, 1 - scrollY0 / (innerHeight * .8)); // cap fades as you scroll
+    ctx.globalCompositeOperation = "lighter";
+    for (const p of P) {
+      if (p.free) { p.x = (p.x + p.vx + W) % W; p.y = (p.y + p.vy + H) % H; ctx.globalAlpha = .45; }
+      else {
+        const k = ease((t / 1000 - p.d) / 1.6);
+        const tx = p.tx + Math.sin(t / 900 + p.ph) * .6 * DPR, ty = p.ty + Math.cos(t / 1000 + p.ph) * .6 * DPR - scrollY0 * .3 * DPR;
+        p.x += (tx - p.x) * (.04 + k * .12); p.y += (ty - p.y) * (.04 + k * .12);
+        ctx.globalAlpha = .9 * fade;
+      }
+      ctx.fillStyle = p.c; ctx.fillRect(p.x - p.s / 2, p.y - p.s / 2, p.s, p.s);
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
